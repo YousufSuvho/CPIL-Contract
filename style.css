@@ -1,0 +1,416 @@
+/* ================================================================
+   CPIL Transport Rate Contract Generator — style.css
+   ================================================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #d6d6d6;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  color: #111;
+}
+
+/* ----------------------------------------------------------------
+   TOOLBAR
+---------------------------------------------------------------- */
+.toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  height: 52px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-title {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8e8e8;
+  letter-spacing: 0.5px;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* ----------------------------------------------------------------
+   BUTTONS
+---------------------------------------------------------------- */
+.btn {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: background 0.18s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-reset    { background: #3a3a50; color: #ccc; }
+.btn-reset:hover { background: #55557a; color: #fff; }
+
+.btn-generate { background: #c8102e; color: #fff; }
+.btn-generate:hover { background: #a0001e; }
+
+.btn-add-row {
+  background: #1a7a4a;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-top: 5px;
+}
+.btn-add-row:hover { background: #145e38; }
+
+.add-row-wrap { margin-bottom: 8px; }
+
+/* ----------------------------------------------------------------
+   DOCUMENT WRAPPER
+---------------------------------------------------------------- */
+#contract-document {
+  margin-top: 68px;
+  padding: 28px 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ----------------------------------------------------------------
+   PAGE
+---------------------------------------------------------------- */
+.page {
+  width: 794px;
+  min-height: 1123px;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  padding: 0 50px 0 50px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+
+/* ----------------------------------------------------------------
+   BLANK HEADER SPACE — for pre-printed letterhead
+---------------------------------------------------------------- */
+.page-header-space {
+  height: 110px;          /* adjust to match your letterhead height */
+  width: calc(100% + 100px);
+  margin-left: -50px;
+  border-bottom: 1.5px solid #e0e0e0;
+  margin-bottom: 8px;
+  /* Screen-only visual hint — hidden in PDF */
+  background: repeating-linear-gradient(
+    45deg,
+    #fafafa,
+    #fafafa 6px,
+    #f0f0f0 6px,
+    #f0f0f0 12px
+  );
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------------
+   BLANK FOOTER SPACE — for pre-printed footer
+---------------------------------------------------------------- */
+.page-footer-space {
+  height: 55px;           /* adjust to match your footer height */
+  width: calc(100% + 100px);
+  margin-left: -50px;
+  margin-top: auto;
+  border-top: 1px solid #e0e0e0;
+  /* Screen-only visual hint */
+  background: repeating-linear-gradient(
+    45deg,
+    #fafafa,
+    #fafafa 6px,
+    #f0f0f0 6px,
+    #f0f0f0 12px
+  );
+}
+
+.page-number-top {
+  text-align: center;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #333;
+  margin: 6px 0 8px;
+}
+
+/* ----------------------------------------------------------------
+   INTRO & CLAUSES
+---------------------------------------------------------------- */
+.contract-intro {
+  margin-bottom: 8px;
+}
+
+.contract-intro p {
+  margin-bottom: 6px;
+  text-align: justify;
+}
+
+.clause {
+  margin-bottom: 7px;
+}
+
+.clause p {
+  text-align: justify;
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+
+.sub-label {
+  margin: 5px 0 3px;
+  font-size: 10.5pt;
+}
+
+/* ----------------------------------------------------------------
+   INLINE INPUTS
+---------------------------------------------------------------- */
+.inline-input {
+  display: inline;
+  border: none;
+  border-bottom: 1px solid #999;
+  background: transparent;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10.5pt;
+  color: #000;
+  outline: none;
+  padding: 0 2px 1px;
+  min-width: 60px;
+}
+.inline-input:focus {
+  border-bottom: 2px solid #c8102e;
+  background: #fff8f8;
+}
+
+.bold-input { font-weight: bold; }
+
+/* ----------------------------------------------------------------
+   TABLES
+---------------------------------------------------------------- */
+.contract-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 5px;
+  font-size: 9pt;
+}
+
+.contract-table th {
+  background: #f0f0f0;
+  border: 1px solid #bbb;
+  padding: 5px 6px;
+  text-align: center;
+  font-weight: bold;
+  font-family: "Times New Roman", Times, serif;
+  white-space: nowrap;
+}
+
+.contract-table td {
+  border: 1px solid #bbb;
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+
+/* center helper class */
+.c { text-align: center; }
+
+/* table cell input */
+.ti {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 9pt;
+  color: #000;
+  outline: none;
+  padding: 0;
+}
+.ti:focus {
+  background: #fff8f8;
+  border-bottom: 1px solid #c8102e;
+}
+
+/* invoice table — extra small */
+.invoice-table th,
+.invoice-table td {
+  font-size: 7pt;
+  padding: 3px 3px;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* annexure table */
+.annexure-table th,
+.annexure-table td {
+  font-size: 9pt;
+  padding: 4px 6px;
+}
+
+/* ----------------------------------------------------------------
+   WITNESS & SIGNATURES
+---------------------------------------------------------------- */
+.witness-section {
+  margin: 14px 0 10px;
+}
+.witness-section p { margin-bottom: 4px; }
+
+.signature-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+
+.sig-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sig-label {
+  font-size: 9.5pt;
+  text-decoration: underline;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.sig-space { height: 40px; }
+
+.sig-line {
+  border-bottom: 1px solid #000;
+  margin-bottom: 4px;
+}
+
+.sig-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed #bbb;
+  background: transparent;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 9.5pt;
+  color: #000;
+  outline: none;
+  padding: 1px 0;
+}
+.sig-input:focus {
+  border-bottom: 1px solid #c8102e;
+  background: #fff8f8;
+}
+
+/* ----------------------------------------------------------------
+   ACCEPTED BY
+---------------------------------------------------------------- */
+.accepted-by-section {
+  margin: 16px auto 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.accepted-title {
+  font-size: 11pt;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.accepted-space { height: 48px; }
+
+.accepted-line {
+  width: 200px;
+  border-bottom: 1px solid #000;
+  margin-bottom: 5px;
+}
+
+.accepted-name {
+  font-size: 10.5pt;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------
+   ANNEXURE SECTION
+---------------------------------------------------------------- */
+.annexure-section {
+  flex: 1;
+}
+
+.annexure-title { margin: 10px 0 4px; }
+
+.annexure-section p {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.validity-line {
+  margin: 10px 0 6px;
+}
+
+/* ----------------------------------------------------------------
+   PAGE CONT
+---------------------------------------------------------------- */
+.page-cont {
+  text-align: right;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #666;
+  padding: 4px 0 10px;
+}
+
+/* ----------------------------------------------------------------
+   PRINT
+---------------------------------------------------------------- */
+@media print {
+  .no-print { display: none !important; }
+
+  body { background: #fff; }
+
+  #contract-document {
+    margin-top: 0;
+    padding: 0;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .page {
+    width: 100%;
+    min-height: 0;
+    box-shadow: none;
+    padding: 0 15mm 0 15mm;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  /* In print: header/footer spaces show as clean white — pre-printed content shows through */
+  .page-header-space,
+  .page-footer-space {
+    background: none !important;
+  }
+
+  @page { size: A4; margin: 0; }
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CPIL Transport Rate Contract Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ===================== TOOLBAR ===================== -->
+<div class="toolbar no-print">
+  <div class="toolbar-left">
+    <span class="toolbar-title">CPIL — Contract Generator</span>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-reset" onclick="resetForm()">↺ Reset Form</button>
+    <button class="btn btn-generate" onclick="generatePDF()">⬇ Generate Contract PDF</button>
+  </div>
+</div>
+
+<!-- ===================== CONTRACT DOCUMENT ===================== -->
+<div id="contract-document">
+
+  <!-- ===================================================== -->
+  <!-- PAGE 1                                                -->
+  <!-- ===================================================== -->
+  <div class="page" id="page-1">
+
+    <!-- BLANK HEADER SPACE — letterhead will be pre-printed -->
+    <div class="page-header-space"></div>
+
+    <div class="page-number-top">1</div>
+
+    <div class="contract-intro">
+      <p>
+        This Rate Contract made between <strong>Century Plyboards India Ltd.</strong>, having it's registered office at Century House, P 15/1 Taratala Road, Kolkata 700 088, hereinafter referred to as "CPIL" AND
+        <strong><input type="text" class="inline-input bold-input" id="transporter-name" placeholder="Transporter Company Name" value="OM SAI RAM" style="min-width:180px;"/></strong>
+        having it's office at
+        <strong><input type="text" class="inline-input bold-input" id="transporter-address" placeholder="Transporter Address" value="18/3A, DALIM TALA LANE, GOABAGAN, KOLKATA - 700006" style="min-width:340px;"/></strong>,
+        hereinafter referred to as "Transporter".
+      </p>
+      <p>The parties hereto agree as follows:</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>1.&nbsp;&nbsp;<u>Validity period of the contract:</u></strong> Refer Annexure 1</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>2.&nbsp;&nbsp;<u>Freight rates:</u></strong> These rates are excluding loading, unloading, octroy and GST. GST is payable by CPIL. Loading and unloading shall be done by consignor and consignee respectively. These freight rates shall remain firm and freeze for the contract period. <em>Refer Annexure 1 for freight rates</em></p>
+    </div>
+
+    <div class="clause">
+      <p><strong>3.&nbsp;&nbsp;<u>Responsible persons for all matters related to execution of contract:</u></strong></p>
+      <p class="sub-label">From transporter side:</p>
+
+      <table class="contract-table">
+        <thead>
+          <tr>
+            <th>Escalation level</th>
+            <th>Name</th>
+            <th>Contact No.</th>
+            <th>Designation/ Role</th>
+            <th>Mail ID</th>
+          </tr>
+        </thead>
+        <tbody id="transporter-tbody">
+          <tr>
+            <td class="c">1</td>
+            <td><input type="text" class="ti" value="Rajat Ahuja" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="9830330091" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Management" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="ahujagroup13@gmail.com" placeholder="Mail ID"/></td>
+          </tr>
+          <tr>
+            <td class="c">2</td>
+            <td><input type="text" class="ti" value="Dharmender Kumar Ahuja" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="8981022002" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Management" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="ahujagroup13@gmail.com" placeholder="Mail ID"/></td>
+          </tr>
+          <tr>
+            <td class="c">3</td>
+            <td><input type="text" class="ti" value="Sachn Ahuja" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="9831209995" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Proprieter" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="omsairam.logistics13@gmail.com" placeholder="Mail ID"/></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="no-print add-row-wrap">
+        <button class="btn btn-add-row" onclick="addRow('transporter-tbody')">+ Add Row</button>
+      </div>
+
+      <p class="sub-label">From CPIL side:</p>
+      <table class="contract-table">
+        <thead>
+          <tr>
+            <th>Escalation level</th>
+            <th>Name</th>
+            <th>Contact No.</th>
+            <th>Designation/ Role</th>
+            <th>Mail ID</th>
+          </tr>
+        </thead>
+        <tbody id="cpil-tbody">
+          <tr>
+            <td class="c">1</td>
+            <td><input type="text" class="ti" value="Anujit Mukherjee" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="Mobile: 8116424767" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Deputy Manager" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="anujit.mukherjee@centuryply.com" placeholder="Mail ID"/></td>
+          </tr>
+          <tr>
+            <td class="c">2</td>
+            <td><input type="text" class="ti" value="Suprovat Banerjee" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="Mobile: 9874401018" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Manager" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="suprovat.banerjee@centuryply.com" placeholder="Mail ID"/></td>
+          </tr>
+          <tr>
+            <td class="c">3</td>
+            <td><input type="text" class="ti" value="Anirban Sanyal" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="Landline: 033 – 30910530" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Sr. GM SCM &amp; NL" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="anirban.sanyal@centuryply.com" placeholder="Mail ID"/></td>
+          </tr>
+          <tr>
+            <td class="c">4</td>
+            <td><input type="text" class="ti" value="Rajesh Agarwal" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="Landline: 033 – 30415135" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Director" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="suggestion@centuryply.com" placeholder="Mail ID"/></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="no-print add-row-wrap">
+        <button class="btn btn-add-row" onclick="addRow('cpil-tbody')">+ Add Row</button>
+      </div>
+
+      <p class="sub-label">From CPIL side Liaison &amp; Risk Management:</p>
+      <table class="contract-table">
+        <thead>
+          <tr>
+            <th>Escalation level</th>
+            <th>Name</th>
+            <th>Contact No.</th>
+            <th>Designation/ Role</th>
+            <th>Mail ID</th>
+          </tr>
+        </thead>
+        <tbody id="liaison-tbody">
+          <tr>
+            <td class="c">1</td>
+            <td><input type="text" class="ti" value="Asit Roy chowdhury" placeholder="Name"/></td>
+            <td><input type="text" class="ti" value="8777608752" placeholder="Contact No."/></td>
+            <td><input type="text" class="ti" value="Insurance Consultant" placeholder="Designation"/></td>
+            <td><input type="text" class="ti" value="asit.roychowdhury@centuryply.com" placeholder="Mail ID"/></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="no-print add-row-wrap">
+        <button class="btn btn-add-row" onclick="addRow('liaison-tbody')">+ Add Row</button>
+      </div>
+    </div>
+
+    <div class="clause">
+      <p><strong>4.&nbsp;&nbsp;<u>Transit Status:</u></strong> Vehicle position report must need to be updated on every alternate day once the vehicle leaves the factory premises till the vehicle reaches the destination point. Transporter shall update through MIS regarding the same, falling which we shall charge Rs. 200/- on each non updated day.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>5.&nbsp;&nbsp;<u>Bank Guarantee:</u></strong> The clauses as per this rate contract are subject to and are valid basis a Bank Guarantee to be executed and submitted by the transporter in favor of CPIL. The transporter has to ensure the Bank Guarantee remains effective until the validity of this rate contract and any further extensions to the rate contract as and when executed. The Bank Guarantee shall be for a minimum amount of Rs. 5,00,000.00 (Rs. Five Lakh only). CPIL reserves the right to evoke the Bank Guarantee for any recovery proceedings due from the transporter. Bank Guarantee shall be executed within 5 days of this contract coming in to force.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>6.&nbsp;&nbsp;<u>Insurance:</u></strong> Insurance for materials (only) shall be done by CPIL and should not be quoted for. The Transporter will ensure that the trucks are fully insured to the value of the vehicle against normal risks (fire, theft and third-party liability) at his own expense and no liability will attach to CPIL in this respect. Transporter will ensure that the driver of the trucks and their assistants will also be insured in accordance with applicable laws. <strong>Transporter will submit proof (a certificate from the insurance company) of all such insurance coverage to CPIL and no liability will be attached to CPIL in this respect</strong></p>
+    </div>
+
+    <div class="clause">
+      <p><strong>7.&nbsp;&nbsp;<u>Safety and Security:</u></strong> Transporter shall, at his own cost, properly cover the trucks carrying the goods with good and strong tarpaulins. Make sure the tarpaulins are secured properly using strong ropes. Proper care of goods has to be taken by the transporter while transporting the goods and until the goods are handover at the destination. To avoid any kind of rain and/or water contamination, goods must be covered with 3 tarpaulins during the entire transport process. In case the trucks are placed at the loading point and it is found the tarpaulins are not in good condition or is short in quantity, CPIL reserves the right to return the vehicle and shall not be liable to pay any charges thereof.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>8.&nbsp;&nbsp;<u>Vehicle Condition:</u></strong> Transporter shall provide roadworthy vehicles in very good condition and well maintained for transportation of goods to designated locations. Transporter shall submit copies of 'Certificate of fitness' issued by the Public Vehicles Department. The transporter is responsible to provide fuel for all his trucks for transport. Transporter is required to ensure his trucks are the types and sizes that can easily move within the designated locations. CPIL reserves the right to reject the vehicle if the vehicle is found unsuitable for shipment purpose and shall not be liable to pay any charges thereof.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>9.&nbsp;&nbsp;<u>Vehicle Placement:</u></strong> If the transporter fails to place the vehicles as per the placement date Rs. 300/- will be debited against each non placement vehicle during those days since we lose our man day for that day. And if vehicle not placed even after grace day and we can allow grace period of 1 day upto 20<sup>th</sup> of each month exceeds the grace period of 1 day (grace period applicable only till 20th of every month), then CPIL can complete the dispatch through any other transporter. The freight differential (Higher Purchase) shall be debited to the transporter who failed to place the vehicle. If frequent failures (>=3 non-placement in same month) are observed, CPIL reserves the right to terminate the contract and delist the transporter. Transporter has to ensure placement of vehicles especially during month end (from 20th to 30th/ 31st). CPIL reserves the right to additionally debit the transporter Rs. 500 (per vehicle) for each instance of non-placement during month end.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>10.&nbsp;&nbsp;<u>Delivery SLA:</u></strong> Transporter shall ensure the goods are delivered from origin/loading point to designated locations as per the dispatch order duly approved by concerned in charge. Transporter shall complete the delivery of the total quantity within the agreed period (refer Annexure 1)</p>
+    </div>
+
+    <!-- BLANK FOOTER SPACE — footer will be pre-printed -->
+    <div class="page-footer-space"></div>
+    <div class="page-cont">Cont....page 2</div>
+  </div><!-- end page-1 -->
+
+
+  <!-- ===================================================== -->
+  <!-- PAGE 2                                                -->
+  <!-- ===================================================== -->
+  <div class="page" id="page-2">
+
+    <!-- BLANK HEADER SPACE -->
+    <div class="page-header-space"></div>
+
+    <div class="page-number-top">2</div>
+
+    <div class="clause">
+      <p><strong>11.&nbsp;&nbsp;<u>Delay Delivery SLA:</u></strong> CPIL shall give a grace time of 1 day over and above the expected journey duration as will be defined in the contract (refer Annexure 1). Beyond the grace period, CPIL shall charge Rs. 200/ day for delay up to 3 days. This charge shall be Rs. 500/day if the delay is more than 3 days. This charge shall be decided by CPIL basis a mutual understanding with the transporter. During last week of the month end, no grace shall be allowed.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>12.&nbsp;&nbsp;<u>Loading:</u></strong> Overload of any vehicle shall be avoided in all circumstances. The transporter shall escalate for any overloading as per escalation matrix before the vehicle leaves the loading point (factory gate)</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>13.&nbsp;&nbsp;<u>Labour:</u></strong> The transporter shall equip the driver/ helper with a mobile phone so as to be contactable at all times. A licensed driver shall drive the truck and the driver shall keep his original driving license with him. The transporter will employ adequate personnel to transport the commodities. The responsibility for such personnel will be fully that of the transporter and not of CPIL</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>14.&nbsp;&nbsp;<u>Statutory compliance:</u></strong> The transporter/ service provider shall comply with all Central and State laws including Labour Laws and other Rules and Regulations of State and/or Central Government, as applicable, to all personnel employed by them in the performance of this contract, related to us. The service provider shall be solely responsible to settle all disputes with the employees engaged by them or by any authorized sub-contractor(s). In any case CPIL is not responsible for their settlement or otherwise. Transporter shall ensure all interstate permits / E-Waybill, wherever applicable, are collected, checked with all required details mentioned on E-Waybill and accompany the truck before the truck leaves CPIL premises. Transporters will be solely responsible and shall ensure that vehicles in transit should have the valid E-Waybill till the same reaches to the destination.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>15.&nbsp;&nbsp;<u>Transshipment:</u></strong> Transshipments are strictly disallowed by CPIL. In the event that transshipment becomes unavoidable, it may only take place with the prior knowledge and approval of Level 2 and Level 3 authorities from CPIL as per escalation matrix. If any transshipment is noticed without any prior intimation then no freight will be paid for such transportation, in case of damages during such transshipments the cost of the material will also be debited to the transporter's account as per the related invoice value. If frequent transshipments are noticed, CPIL reserves the right to terminate this contract. All costs of transshipments shall be entirely borne by transporter, if any truck meet accident and transshipment is require then FIR is mandatory for insurance purpose.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>16.&nbsp;&nbsp;<u>In-transit damage/Shortage:</u></strong> In the event of any accident occurring to the vehicle while transporting the goods, the transporter should immediately report to the concern person of Liaison &amp; Risk Management Level 1 &amp; level 2 authorities from CPIL as per escalation Matrix.. The transporter will also be responsible for making necessary arrangements to transfer the goods from the vehicle which has met with an accident and see that it will be returned to the sourcing or unloading point of CPIL/ Customer after the spot survey without any delay. FIR copy must be submitted by transporter. In case of any in-transit damage up to Rs. 10,000 then the damage amount will be recovered from the transporter as per mutual understanding. For damage above Rs. 10,000, a notice will be served on the transporter under Carrier Act, 1865 (under Sec. 10) which should be returned to CPIL duly acknowledged followed by damage certificate for the amount stated in the notice The decision shall be taken on this by H.O. insurance team only. In case of any material shortage transporter will bear the cost of the material as per the related invoice value.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>17.&nbsp;&nbsp;<u>Biometric Attendance System:</u></strong> Service Providers need to Authorized any of their 2 representatives at our factory for biometric attendance. Your representative need to punch IN &amp; OUT time at factory on regular basis. Representative must reach at factory within 9.00 am and without punching no anyone will allow to get inside the factory premises.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>18.&nbsp;&nbsp;<u>Detention:</u></strong> Detention of any vehicle shall be avoided in all circumstances. The transporter shall escalate for any detention beyond 8 hours of reporting time at factory for loading as per the escalation matrix. Detention will be applicable after 24 hours of reporting of vehicle at loading &amp; unloading point. Detention will be paid after 24 hours, on actual days as per signed challan/ security gate in-out time register. In case of CPIL stock point reporting post 12 pm will be considered as next day reporting. Detention will be paid as per Annexure 2.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>19.&nbsp;&nbsp;<u>Invoicing and payments:</u></strong> Transporter shall provide invoices for all transport charges on physical shipment (vehicle wise) basis. For payment the transporter will submit the invoice to CPIL HO with original LR as proof of delivery. The LR must be signed and stamped by the designated authority at destination point. If the LR/CN is not signed, CPIL reserves the right to stop or delay payment. In addition, the transporter will attach the LR/ CNs received and signed in format provided. CPIL does not make any advance payments. The transporter will only be paid for the actual quantity delivered fit to final destination. All payments will be made in Cheque/RTGS/NEFT form and paid to the name of the person indicated in the contract unless agreed upon during the signing of the contract. Any losses during transportation from point of loading to the final destination will be deducted against the transport invoice. Freight charges will not be paid for materials lost/damaged. Credit period shall be 30 days from date of submission of invoice. The transporter shall provide a discount of 1% on the invoiced value (in case the agreed credit period is 15 days)</p>
+    </div>
+
+    <table class="contract-table invoice-table">
+      <thead>
+        <tr>
+          <th>Transporter Invoice no.</th>
+          <th>Destination</th>
+          <th>Truck no.</th>
+          <th>Pickup date &amp; time</th>
+          <th>LR Number</th>
+          <th>Delivery date &amp; time</th>
+          <th>Quantity delivered (MT)</th>
+          <th>Material shipped</th>
+          <th>Freight Rate (Rs./ton)</th>
+          <th>Total Freight (Rs.)</th>
+          <th>Other Charges (Rs.)</th>
+          <th>Invoice Value (Rs.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+          <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+          <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="clause">
+      <p><strong>20.&nbsp;&nbsp;<u>Multiple Point Delivery:</u></strong> The Transporter shall provide the vehicle as per requirement given for two-point delivery. Two-point delivery charges shall be as per Annexure 1</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>21.&nbsp;&nbsp;<u>Force Majeure:</u></strong> If through "Force Majeure" (Government embargo, war, blockages, revolution, insurrection, mobilization, strikes, lockouts, riots, other extra ordinary civil disturbances, and/or an act of God) where one or both of the contracting parties are unable to perform their obligations under the terms of this contract; then it shall be considered canceled and no penalties shall attach to the parties. CPIL will then calculate payment and settle accordingly.</p>
+    </div>
+
+    <!-- BLANK FOOTER SPACE -->
+    <div class="page-footer-space"></div>
+    <div class="page-cont">Cont....Page 3</div>
+  </div><!-- end page-2 -->
+
+
+  <!-- ===================================================== -->
+  <!-- PAGE 3                                                -->
+  <!-- ===================================================== -->
+  <div class="page" id="page-3">
+
+    <!-- BLANK HEADER SPACE -->
+    <div class="page-header-space"></div>
+
+    <div class="page-number-top">3</div>
+
+    <div class="clause">
+      <p><strong>22.&nbsp;&nbsp;<u>Assessment:</u></strong> An evaluation will be carried at regular intervals to review the performance of the transporter. This evaluation will be used to determine the continuity of this contract. If the performance of the transporter is considered below the expectation of CPIL; CPIL will reserve the right to terminate this contract based on the termination clause below and without any further reference to the transporter.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>23.&nbsp;&nbsp;<u>Termination:</u></strong> CPIL has full right and authority to cancel this contract any time without any notice. This contract will be treated as canceled if transporter fails to provide the service as per agreed terms and conditions or violates CPIL norms. If the transporter seizes to provide transport services, CPIL shall have the option to evoke the Bank Guarantee.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>24.&nbsp;&nbsp;<u>Tracking:</u></strong> We have a SIM tracking system for all our vehicle dispatched from the plant for real time updates &amp; routes travelled by the vehicle. For this tracking we need driver consent against his mobile number which is the transporters responsibility to ensure for all the vehicle. In case any driver changed in between transit, transporter should inform us and update driver mobile number for consent &amp; SIM tracking. Falling which we shall charged Rs. 200/- per day after one day's reminder against noncompliance.</p>
+    </div>
+
+    <div class="clause">
+      <p><strong>25.&nbsp;&nbsp;<u>Statutory Compliance:</u></strong> The transporter / service provider shall comply with all Central and State laws including Labour Laws and other Rules and Regulations of State and/or Central Government, as applicable, to all personnel employed by them in the performance of this contract, related to us. The service provider shall be solely responsible to settle all disputes with the employees engaged by them or by any authorized sub- contractor(s). In any case CPIL will not be responsible for their settlement or otherwise. Transporter shall ensure all interstate permits / E-Waybill, wherever applicable are collected, checked with all required details mentioned on E-Waybill and accompany the truck before the truck leaves CPIL premises. Transporters will be solely responsible and shall ensure that vehicles in transit should have the valid E-Waybill till the same reaches to the destination. Any dispute are subject to the jurisdiction of Kolkata.</p>
+    </div>
+
+    <div class="witness-section">
+      <p>In witness whereof, the parties to this contract have signed this contract.</p>
+      <p>Signed, Sealed and Delivered by</p>
+    </div>
+
+    <div class="signature-section">
+      <div class="sig-block">
+        <div class="sig-label">Prepared By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Anujit Mukherjee" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Dy. Manager Logistics)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Checked &amp; Verified By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Suprovat Banerjee" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Manager Logistics)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Approved By HOD</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Anirban Sanyal" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Sr.GM – SCM &amp; NL)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Final Approve By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Rajesh Agarwal" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Director)" placeholder="Designation"/></div>
+      </div>
+    </div>
+
+    <!-- BLANK FOOTER SPACE -->
+    <div class="page-footer-space"></div>
+    <div class="page-cont">Cont.....Page 4</div>
+  </div><!-- end page-3 -->
+
+
+  <!-- ===================================================== -->
+  <!-- PAGE 4 — ANNEXURES                                    -->
+  <!-- ===================================================== -->
+  <div class="page" id="page-4">
+
+    <!-- BLANK HEADER SPACE -->
+    <div class="page-header-space"></div>
+
+    <div class="page-number-top">4</div>
+
+    <!-- ANNEXURE 1 -->
+    <div class="annexure-section">
+      <p class="annexure-title"><strong><u>Annexure 1:</u></strong></p>
+      <p>Freight rates:</p>
+
+      <table class="contract-table annexure-table">
+        <thead>
+          <tr>
+            <th>Vehicle type (Tonnage)</th>
+            <th>Distance (kms)</th>
+            <th>Destination place</th>
+            <th>Freight (Rs./ MT)</th>
+            <th>Delivery SLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">Cluster Route North Kolkata 1</td>
+            <td class="c">North Kolkata 1</td>
+            <td class="c">790</td>
+            <td class="c">Same Day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">Cluster Route South Kolkata 2</td>
+            <td class="c">South Kolkata 2</td>
+            <td class="c">670</td>
+            <td class="c">Same Day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">Cluster Route South Kolkata 3</td>
+            <td class="c">South Kolkata 3</td>
+            <td class="c">670</td>
+            <td class="c">Same Day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">22</td>
+            <td class="c">Salkia</td>
+            <td class="c">850</td>
+            <td class="c">Same Day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">25</td>
+            <td class="c">Nimtala</td>
+            <td class="c">670</td>
+            <td class="c">Same Day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">170</td>
+            <td class="c">Contai</td>
+            <td class="c">1690</td>
+            <td class="c">1 day</td>
+          </tr>
+          <tr>
+            <td class="c">6 Wheeler(9T)</td>
+            <td class="c">110</td>
+            <td class="c">Arambagh</td>
+            <td class="c">1190</td>
+            <td class="c">1 day</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="validity-line">
+        <strong>Validity period of the contract</strong>:&nbsp;
+        <input type="text" class="inline-input" id="validity-start" value="01/09/2024" placeholder="Start Date" style="width:90px;"/>
+        &nbsp;to&nbsp;
+        <input type="text" class="inline-input" id="validity-end" value="28/02/2025" placeholder="End Date" style="width:90px;"/>
+      </p>
+
+      <p><strong>Price Applicability</strong>: Freight rate quoted should be applicable to the guarantee weight (+/-) 1%, quarterly volume shall vary by (+/-) 15%</p>
+
+      <p><strong>Two Point Unloading Charges</strong>: 2 point unloading charges shall be applicable as per below table:</p>
+
+      <table class="contract-table annexure-table">
+        <thead>
+          <tr>
+            <th>Vehicle type</th>
+            <th>Distance between 2 points below 20 KM (Rs./trip)</th>
+            <th>Distance between 2 points between 21-40KM (Rs./trip)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c">Upto 6 Wheeler</td><td class="c">700</td><td class="c">1500</td></tr>
+          <tr><td class="c">10 Wheeler</td><td class="c">1100</td><td class="c">2100</td></tr>
+          <tr><td class="c">12 Wheeler</td><td class="c">1500</td><td class="c">2400</td></tr>
+          <tr><td class="c">14 Wheeler</td><td class="c">2000</td><td class="c">2800</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ANNEXURE 2 -->
+      <p class="annexure-title" style="margin-top:14px;"><strong><u>Annexure 2:</u></strong></p>
+      <p>Detention charges:</p>
+      <p>For vehicles above 12 wheelers at Rs. 1000/- Per Day</p>
+      <p>For 10 wheelers at Rs. 700/- Per Day</p>
+      <p>Upto 6 wheelers at Rs. 500/- Per Day</p>
+    </div>
+
+    <!-- Page 4 Signatures -->
+    <div class="signature-section">
+      <div class="sig-block">
+        <div class="sig-label">Prepared By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Anujit Mukherjee" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Dy. Manager Logistics)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Checked &amp; Verified By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Suprovat Banerjee" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Manager Logistics)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Approved By HOD</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Anirban Sanyal" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Sr. GM – SCM &amp; NL)" placeholder="Designation"/></div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">Final Approve By</div>
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-name"><input type="text" class="sig-input" value="Rajesh Agarwal" placeholder="Name"/></div>
+        <div class="sig-desg"><input type="text" class="sig-input" value="(Director)" placeholder="Designation"/></div>
+      </div>
+    </div>
+
+    <!-- Accepted By -->
+    <div class="accepted-by-section">
+      <div class="accepted-title"><strong><u>Accepted By</u></strong></div>
+      <div class="accepted-space"></div>
+      <div class="accepted-line"></div>
+      <div class="accepted-name">
+        (<input type="text" class="inline-input" id="accepted-by-name" value="OM SAI RAM" placeholder="Transporter Name" style="width:160px;"/>)
+      </div>
+    </div>
+
+    <!-- BLANK FOOTER SPACE -->
+    <div class="page-footer-space"></div>
+  </div><!-- end page-4 -->
+
+</div><!-- end #contract-document -->
+
+<script src="script.js"></script>
+</body>
+</html>
